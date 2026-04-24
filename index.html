@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Satti Laawani</title>
+<meta name="theme-color" content="#0b0b0f" />
+
+<style>
+:root{
+  --bg:#0b0b0f;
+  --card: rgba(255,255,255,0.08);
+  --card-2: rgba(255,255,255,0.12);
+  --text:#ffffff;
+  --muted:rgba(255,255,255,0.6);
+  --accent1:#ffd700;
+  --accent2:#ff8c00;
+  --accent3:#ff3cac;
+  --success:#9be7b0;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #1a1a22 0%, #0b0b0f 60%);
+  color:var(--text);
+}
+
+/* Title */
+.header{
+  padding:16px 14px 6px;
+}
+.title{
+  text-align:left;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  background: linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 18px rgba(255,215,0,0.25);
+}
+.subtitle{
+  margin-top:4px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* Cards */
+.card{
+  margin:10px 12px;
+  padding:12px;
+  border-radius:18px;
+  background:var(--card);
+  backdrop-filter: blur(14px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+/* Controls */
+.controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+select{
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:var(--card-2);
+  color:var(--text);
+}
+
+/* Premium Inputs (floating + glass) */
+.names{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+}
+.field{
+  position:relative;
+  width:calc(50% - 5px);
+}
+@media (min-width:520px){
+  .field{ width:calc(33.33% - 7px); }
+}
+@media (min-width:900px){
+  .field{ width:calc(25% - 8px); }
+}
+.field input{
+  width:100%;
+  padding:14px 12px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color:var(--text);
+  outline:none;
+  transition:all .2s ease;
+}
+.field input::placeholder{ color:transparent; }
+.field label{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:12px;
+  color:var(--muted);
+  pointer-events:none;
+  transition:all .2s ease;
+  background:transparent;
+  padding:0 4px;
+}
+.field input:focus{
+  border-color:var(--accent1);
+  background: rgba(255,255,255,0.14);
+  box-shadow:0 0 0 3px rgba(255,215,0,0.15);
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label{
+  top:6px;
+  transform:none;
+  font-size:10px;
+  color:#fff;
+  opacity:.9;
+}
+
+/* Start button */
+.btn{
+  margin-top:10px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  font-weight:700;
+  color:#000;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+}
+
+/* Table */
+.table-wrap{ overflow-x:auto; }
+table{
+  border-collapse:collapse;
+  min-width:900px;
+  width:100%;
+  text-align:center;
+}
+th,td{ padding:8px; }
+th{
+  position:sticky; top:0;
+  background:#0f0f14;
+  z-index:2;
+  font-size:12px;
+}
+.firstcol{
+  position:sticky; left:0;
+  background:#0f0f14;
+  z-index:1;
+  font-weight:600;
+}
+
+/* Score inputs */
+.score{
+  width:56px;
+  padding:6px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:#111;
+  color:#fff;
+  text-align:center;
+}
+
+/* Winner */
+.winner{
+  background:var(--success) !important;
+  color:#000;
+  font-weight:700;
+}
+
+/* Leaderboard */
+.leaderboard{
+  margin-top:10px;
+}
+.player{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  border-radius:12px;
+  background:var(--card-2);
+  margin-bottom:6px;
+  transition:all .2s;
+}
+.player.top{
+  background:linear-gradient(90deg,#d4fc79,#96e6a1);
+  color:#000;
+  font-weight:700;
+}
+
+/* Reset */
+.reset{
+  margin-top:10px;
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  background:#222;
+  color:#fff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="title">🃏 SATTI LAAWANI</div>
+  <div class="subtitle">Game Night Mode Activated</div>
+</div>
+
+<div class="card">
+  <div class="controls">
+    <label style="font-size:12px;color:var(--muted)">Players (5–12)</label>
+    <select id="count"></select>
+  </div>
+  <div id="names" class="names"></div>
+  <button class="btn" onclick="startGame()">Start Game 🎮</button>
+</div>
+
+<div id="game" class="card table-wrap"></div>
+
+<script>
+let players=[];
+let lastWinner=-1;
+
+// populate player count
+let countSel=document.getElementById("count");
+for(let i=5;i<=12;i++){
+  let opt=document.createElement("option");
+  opt.value=i; opt.text=i;
+  if(i===6) opt.selected=true;
+  countSel.appendChild(opt);
+}
+
+function setup(){
+  let c=+countSel.value;
+  let wrap=document.getElementById("names");
+  wrap.innerHTML="";
+  for(let i=0;i<c;i++){
+    let div=document.createElement("div");
+    div.className="field";
+    div.innerHTML=`
+      <input placeholder="Player ${i+1}" id="p${i}" />
+      <label>Player ${i+1}</label>
+    `;
+    wrap.appendChild(div);
+  }
+}
+countSel.onchange=setup;
+setup();
+
+function startGame(){
+  players=[];
+  let c=+countSel.value;
+  for(let i=0;i<c;i++){
+    let val=document.getElementById("p"+i).value.trim();
+    players.push(val || ("P"+(i+1)));
+  }
+
+  let html="<table><thead><tr><th class='firstcol'>🎲</th>";
+  players.forEach(p=>html+="<th>"+p+"</th>");
+  html+="</tr></thead><tbody>";
+
+  for(let i=1;i<=7;i++){
+    html+="<tr><td class='firstcol'>🃏 "+i+"</td>";
+    for(let j=0;j<players.length;j++){
+      html+='<td><input class="score" type="number" oninput="calc()"></td>';
+    }
+    html+="</tr>";
+  }
+
+  html+="</tbody><tfoot><tr id='total'><td class='firstcol'>🔥</td>";
+  players.forEach(()=>html+="<td>0</td>");
+  html+="</tr></tfoot></table>";
+
+  html+="<button class='reset' onclick='resetAll()'>Reset</button>";
+  html+="<div id='leader' class='leaderboard'></div>";
+
+  document.getElementById("game").innerHTML=html;
+  lastWinner=-1;
+}
+
+function calc(){
+  let table=document.querySelector("table");
+  if(!table) return;
+
+  let totals=new Array(players.length).fill(0);
+
+  for(let i=1;i<=7;i++){
+    let row=table.rows[i];
+    for(let j=1;j<=players.length;j++){
+      let v=parseInt(row.cells[j].children[0].value)||0;
+      totals[j-1]+=v;
+    }
+  }
+
+  let t=document.getElementById("total");
+  for(let j=0;j<players.length;j++){
+    t.cells[j+1].innerText=totals[j];
+    t.cells[j+1].classList.remove("winner");
+  }
+
+  let sorted=totals.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
+
+  // highlight lowest (winner)
+  t.cells[sorted[0].i+1].classList.add("winner");
+
+  let l=document.getElementById("leader");
+  l.innerHTML="<b>🏆 Leaderboard</b>";
+
+  sorted.forEach((p,i)=>{
+    let div=document.createElement("div");
+    div.className="player"+(i===0?" top":"");
+    div.innerHTML=`<span>#${i+1} ${players[p.i]}</span><span>${p.v}</span>`;
+    l.appendChild(div);
+  });
+}
+
+function resetAll(){
+  document.querySelectorAll(".score").forEach(i=>i.value="");
+  calc();
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
